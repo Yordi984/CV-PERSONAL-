@@ -45,10 +45,14 @@ export default function Projects() {
   return (
     <section
       id="proyectos"
-      className="section-deferred px-4 sm:px-8 md:px-12 lg:px-24 py-14 sm:py-20 border-t border-white/10 scroll-mt-16"
+      className="section-deferred px-4 sm:px-8 md:px-12 lg:px-24 py-14 sm:py-20  border-white/10 scroll-mt-16"
     >
       <div className="max-w-6xl mx-auto space-y-10">
-        <Reveal y={14} duration={650} className="space-y-2 text-center md:text-left">
+        <Reveal
+          y={14}
+          duration={650}
+          className="space-y-2 text-center md:text-left"
+        >
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest text-sky-400 font-semibold">
             Portafolio
           </span>

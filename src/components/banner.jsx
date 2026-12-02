@@ -38,12 +38,13 @@ export default function Banner() {
   return (
     <section
       id="inicio"
-      className="relative px-4 sm:px-8 md:px-12 lg:px-24 pt-10 pb-14 sm:py-16 lg:py-20 scroll-mt-16"
+      className="relative md:min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 sm:px-8 md:px-12 pt-10 pb-14 md:py-16 scroll-mt-16"
     >
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 sm:gap-10 md:gap-14">
-        <div className="relative inline-flex shrink-0">
-          <div className="aura-dual rounded-full p-1 sm:p-1.5">
-            <picture>
+      <div className="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-10 lg:gap-14">
+        {/* Foto centrada con aura dual */}
+        <div className="relative flex items-center justify-center shrink-0 animate-hero-in">
+          <div className="aura-profile">
+            <picture className="relative z-10 block rounded-full overflow-hidden">
               <source srcSet="/yordi.webp" type="image/webp" />
               <img
                 alt="Foto de perfil de Yordi Ruiz Madrigal"
@@ -53,28 +54,29 @@ export default function Banner() {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="w-44 sm:w-56 md:w-64 lg:w-72 aspect-square object-cover object-[50%_28%] rounded-full bg-[#060A16] block"
+                className="w-40 sm:w-48 md:w-56 lg:w-64 aspect-square object-cover object-[50%_25%] rounded-full bg-[#060A16] block"
               />
             </picture>
           </div>
         </div>
 
-        <div className="flex-1 min-w-0 text-center md:text-left space-y-4">
+        {/* Resumen, badges y botones */}
+        <div className="w-full max-w-xl flex flex-col items-center md:items-start text-center md:text-left space-y-4">
           <span className="inline-block text-xs sm:text-sm uppercase tracking-widest text-sky-400 font-semibold animate-hero-in">
             Ingeniería en Sistemas Computacionales · Cancún
           </span>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight animate-hero-in">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight animate-hero-in">
             Yordi Ruiz Madrigal
           </h1>
 
-          {/* Reserva altura exacta para evitar layout shift (CLS = 0) en cualquier ancho */}
-          <p className="relative text-base sm:text-lg lg:text-xl font-medium text-sky-300">
+          {/* Reserva altura exacta para evitar CLS */}
+          <p className="relative w-full text-base sm:text-lg lg:text-xl font-medium text-sky-300 animate-hero-in-delay-1">
             <span className="sr-only">{FULL_ROLE}</span>
             <span aria-hidden="true" className="invisible select-none block">
               {FULL_ROLE}
             </span>
-            <span aria-hidden="true" className="absolute inset-0">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 block">
               {FULL_ROLE.slice(0, typedCount)}
               {isTyping && (
                 <span className="inline-block w-0.5 h-5 ml-1 bg-sky-400 animate-pulse align-middle" />
@@ -82,16 +84,14 @@ export default function Banner() {
             </span>
           </p>
 
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto md:mx-0 animate-hero-in-delay-1">
-            Experiencia en desarrollo web y aplicaciones con React, Node.js,
-            Express y NestJS, bases de datos y control de versiones con Git.
-            Experiencia apoyando la generación, depuración y optimización de
-            código mediante herramientas de Inteligencia Artificial, con enfoque
-            resolutivo, aprendizaje autónomo y entrega de soluciones
-            funcionales.
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed animate-hero-in-delay-1">
+            Experiencia en creación de aplicaciones web con React, Tailwind CSS,
+            Node.js, Express y NestJS, bases de datos, APIs REST, Git y soporte
+            técnico, con enfoque resolutivo, aprendizaje autónomo y orientación
+            a entregar soluciones funcionales y bien estructuradas.
           </p>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-2 pt-1 animate-hero-in-delay-2">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1 animate-hero-in-delay-2">
             {HIGHLIGHTS.map((item) => (
               <span
                 key={item}
@@ -102,10 +102,10 @@ export default function Banner() {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 pt-2 animate-hero-in-delay-2">
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 pt-3 animate-hero-in-delay-2">
             <a
               href="#proyectos"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-sky-500 hover:bg-sky-400 text-[#060A16] text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-sky-500 hover:bg-sky-400 text-[#060A16] text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
             >
               Ver proyectos
               <svg
@@ -125,7 +125,7 @@ export default function Banner() {
             </a>
             <a
               href="#contacto"
-              className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-full bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-full bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
             >
               Contactar
             </a>
